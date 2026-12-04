@@ -1,0 +1,59 @@
+[project]
+name = "repofix"
+version = "0.1.0"
+description = "An autonomous code repair agent"
+readme = "README.md"
+authors = [
+    { name = "GuXiango", email = "k168655299@163.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "langchain>=1.5.2",
+    "langgraph>=1.2.24",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+]
+
+[project.scripts]
+repofix = "repofix.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --import-mode=importlib"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = [".venv"]
+
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+
+venvPath = "."
+venv = ".venv"
+extraPaths = ["src"]
